@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca Escolar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📚 Biblioteca Escolar</h1>
+                <p>Sistema de Controle de Empréstimos</p>
+            </div>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard">
+            <div class="card-grid">
+                <div class="stat-card">
+                    <div class="stat-icon emprestado">📖</div>
+                    <div class="stat-info">
+                        <h3 id="totalEmprestados">0</h3>
+                        <p>Livros Emprestados</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pendente">⏰</div>
+                    <div class="stat-info">
+                        <h3 id="totalPendentes">0</h3>
+                        <p>Pendentes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon devolvido">✅</div>
+                    <div class="stat-info">
+                        <h3 id="totalDevolvidos">0</h3>
+                        <p>Devolvidos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total">📊</div>
+                    <div class="stat-info">
+                        <h3 id="totalGeral">0</h3>
+                        <p>Total de Registros</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de Novo Empréstimo -->
+        <section class="form-section">
+            <div class="form-card">
+                <h2>📝 Novo Empréstimo</h2>
+                <form id="emprestimoForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nomeAluno">Nome do Aluno</label>
+                            <input type="text" id="nomeAluno" placeholder="Ex: Carolina Duarte" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="turma">Turma</label>
+                            <select id="turma" required>
+                                <option value="">Selecione a turma</option>
+                                <option value="ADM">ADM</option>
+                                <option value="AGRO">AGRO</option>
+                                <option value="DDS">DDS</option>
+                                <option value="ENF">ENF</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ano">Ano</label>
+                            <select id="ano" required>
+                                <option value="">Selecione o ano</option>
+                                <option value="1">1º Ano</option>
+                                <option value="2">2º Ano</option>
+                                <option value="3">3º Ano</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="livro">Nome do Livro</label>
+                            <input type="text" id="livro" placeholder="Ex: Dom Casmurro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataEmprestimo">Data do Empréstimo</label>
+                            <input type="date" id="dataEmprestimo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" required>
+                                <option value="emprestado">Emprestado</option>
+                                <option value="pendente">Pendente</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">➕ Adicionar Empréstimo</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Filtros e Busca -->
+        <section class="filters-section">
+            <div class="filters-card">
+                <h2>🔍 Filtros e Busca</h2>
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <input type="text" id="buscarAluno" placeholder="🔍 Buscar por nome do aluno">
+                    </div>
+                    <div class="filter-group">
+                        <select id="filtroTurma">
+                            <option value="">Todas as turmas</option>
+                            <option value="ADM">ADM</option>
+                            <option value="AGRO">AGRO</option>
+                            <option value="DDS">DDS</option>
+                            <option value="ENF">ENF</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="filtroAno">
+                            <option value="">Todos os anos</option>
+                            <option value="1">1º Ano</option>
+                            <option value="2">2º Ano</option>
+                            <option value="3">3º Ano</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="filtroStatus">
+                            <option value="">Todos os status</option>
+                            <option value="emprestado">Emprestados</option>
+                            <option value="pendente">Pendentes</option>
+                            <option value="devolvido">Devolvidos</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de Empréstimos -->
+        <section class="lista-section">
+            <div class="lista-card">
+                <h2>📋 Lista de Empréstimos</h2>
+                <div id="listaEmprestimos" class="emprestimos-grid">
+                    <div class="empty-state">
+                        <p>📚 Nenhum empréstimo cadastrado ainda.</p>
+                        <p>Use o formulário acima para adicionar o primeiro empréstimo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
